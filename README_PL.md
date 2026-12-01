@@ -2,7 +2,7 @@
 
 **Darmowa konwersja. Lokalne przetwarzanie. Pełna kontrola.**
 
-[English version](README_EN.md) | **Wersja polska**
+[English version](README.md) | **Wersja polska**
 
 ---
 
