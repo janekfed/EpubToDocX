@@ -1,4 +1,4 @@
-# EpubToDocX Universal
+# EpubToDocX
 
 **Free conversion. Local processing. Complete control.**
 
@@ -10,7 +10,7 @@
 
 Why pay for document conversion, accept artificial limitations, or upload your private files to external servers when your own computer can perform the same operation?
 
-**EpubToDocX Universal** is a free, lightweight Windows application designed to convert EPUB ebooks into editable DOCX documents quickly and conveniently.
+**EpubToDocX** is a free, lightweight Windows application designed to convert EPUB ebooks into editable DOCX documents quickly and conveniently.
 
 Simply drag one or more EPUB files onto the application icon. EpubToDocX automatically prepares the required software, converts your documents, and opens the folder containing the converted files.
 
@@ -18,7 +18,7 @@ Simply drag one or more EPUB files onto the application icon. EpubToDocX automat
 
 Your files. Your computer. Your freedom.
 
-### [Download EpubToDocX Universal](../../releases/latest)
+### [Download EpubToDocX](../../releases/latest)
 
 ---
 
@@ -462,10 +462,10 @@ Technology should adapt to the user – not the other way around.
 
 ---
 
-## EpubToDocX Universal
+## EpubToDocX
 
 **Free conversion. Local processing. Complete control.**
 
 **Your files. Your computer. Your freedom.**
 
-[Back to top](#epubtodocx-universal) | [Download application](../../releases/latest) | [Polish version](README_PL.md)
+[Back to top](#epubtodocx) | [Download application](../../releases/latest) | [Polish version](README_PL.md)
