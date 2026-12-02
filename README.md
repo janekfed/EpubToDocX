@@ -1,10 +1,12 @@
 # EpubToDocX
 
+[English version](README.md) · [Wersja polska](README_PL.md)
+
 **From EPUB to editable Word documents.**
 
 EpubToDocX is a lightweight Windows utility that converts EPUB books to
-DOCX files. Select a single book or convert several in one batch. The
-resulting documents can be edited in Word or another DOCX editor.
+DOCX files. Select one book or convert several in a single batch. You can
+edit the resulting documents in Word or another DOCX editor.
 
 [Download EpubToDocX](https://github.com/janekfed/EpubToDocX/releases/latest)
 
@@ -25,28 +27,28 @@ redirected your Windows Downloads folder, the application uses that location.
 - Convert multiple EPUB files in sequence.
 - Choose files in a dialog or drag them onto the executable.
 - Find the Windows Downloads folder automatically.
-- Preserve existing DOCX files by adding a number to a duplicate filename.
+- Preserve existing DOCX files by adding a number when a filename is already in use.
 - See conversion progress and a summary of any failures.
 - Use the application in English or Polish.
 
 ## How It Works
 
-EpubToDocX uses Pandoc for conversion. It checks for a local copy first.
+EpubToDocX uses Pandoc for conversion and looks for a local copy first.
 If Pandoc is unavailable, the application downloads a portable copy from
 the official Pandoc project and stores it in
 `Downloads\EpubToDocX\_Support` for future runs.
 
 When every file converts successfully, EpubToDocX opens the output folder
 and closes. If a file fails, the application continues with the remaining
-files, shows the error details at the end, and waits for you to close
-the console.
+files. At the end, it shows the error details and waits for you to press
+Enter before closing.
 
 ## Privacy and Conversion Quality
 
 Conversion runs on your computer. The application uses internet access
 to obtain Pandoc when needed. Your EPUB files stay on your computer.
 
-DOCX output is intended for editing. Complex EPUB layouts may need
+The DOCX output is intended for editing. Complex EPUB layouts may need
 manual adjustments after conversion.
 
 ## Requirements
