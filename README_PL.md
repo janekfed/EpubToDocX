@@ -1,4 +1,4 @@
-# EpubToDocX Universal
+# EpubToDocX
 
 **Darmowa konwersja. Lokalne przetwarzanie. Pełna kontrola.**
 
@@ -10,7 +10,7 @@
 
 Po co płacić za konwersję dokumentów, akceptować sztuczne ograniczenia lub przesyłać prywatne pliki na zewnętrzne serwery, skoro tę samą operację może wykonać Twój własny komputer?
 
-**EpubToDocX Universal** to darmowa, lekka aplikacja dla systemu Windows, umożliwiająca szybką konwersję książek elektronicznych EPUB do edytowalnych dokumentów DOCX.
+**EpubToDocX ** to darmowa, lekka aplikacja dla systemu Windows, umożliwiająca szybką konwersję książek elektronicznych EPUB do edytowalnych dokumentów DOCX.
 
 Wystarczy przeciągnąć jeden lub kilka plików EPUB na ikonę programu. EpubToDocX automatycznie przygotuje wymagane oprogramowanie, przekonwertuje dokumenty i otworzy folder z gotowymi plikami.
 
@@ -18,7 +18,7 @@ Wystarczy przeciągnąć jeden lub kilka plików EPUB na ikonę programu. EpubTo
 
 Twoje pliki. Twój komputer. Twoja wolność.
 
-### [Pobierz EpubToDocX Universal](../../releases/latest)
+### [Pobierz EpubToDocX](../../releases/latest)
 
 ---
 
@@ -462,10 +462,10 @@ Technologia powinna dostosowywać się do człowieka – nie odwrotnie.
 
 ---
 
-## EpubToDocX Universal
+## EpubToDocX 
 
 **Darmowa konwersja. Lokalne przetwarzanie. Pełna kontrola.**
 
 **Twoje pliki. Twój komputer. Twoja wolność.**
 
-[Wróć na górę](#epubtodocx-universal) | [Pobierz program](../../releases/latest) | [Wersja angielska](README.md)
+[Wróć na górę](#epubtodocx-) | [Pobierz program](../../releases/latest) | [Wersja angielska](README.md)
