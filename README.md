@@ -68,8 +68,8 @@ manual adjustments after conversion.
 If conversion fails, include your Windows version, EpubToDocX version,
 and the error text when [opening an issue](https://github.com/janekfed/EpubToDocX/issues).
 
-### ☕ Support
+## ☕ Support
 
 If you find this tool useful, consider buying me a coffee!
 
-<a href="https://www.buymeacoffee.com/janfedorowicz"><img src="https://img.buymeacoffee.com/button-api/?text=Send caffeine&emoji=&slug=janfedorowicz&button_colour=46bfc8&font_colour=000000&font_family=Comic&outline_colour=000000&coffee_colour=FFDD00" /></a>
+[![Send caffeine](https://img.buymeacoffee.com/button-api/?text=Send%20caffeine&slug=janfedorowicz&button_colour=46bfc8&font_colour=000000&font_family=Comic&outline_colour=000000&coffee_colour=FFDD00)](https://www.buymeacoffee.com/janfedorowicz)
