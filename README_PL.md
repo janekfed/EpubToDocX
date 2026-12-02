@@ -70,7 +70,6 @@ wymagać ręcznych poprawek po konwersji.
 Jeśli konwersja się nie powiedzie, podaj wersję Windows, wersję EpubToDocX
 i treść błędu w [zgłoszeniu na GitHubie](https://github.com/janekfed/EpubToDocX/issues).
 
----
 
 ## Wsparcie
 
