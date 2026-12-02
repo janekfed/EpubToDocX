@@ -69,3 +69,11 @@ wymagać ręcznych poprawek po konwersji.
 
 Jeśli konwersja się nie powiedzie, podaj wersję Windows, wersję EpubToDocX
 i treść błędu w [zgłoszeniu na GitHubie](https://github.com/janekfed/EpubToDocX/issues).
+
+---
+
+## Wsparcie
+
+Jeśli EpubToDocX jest dla Ciebie przydatny, możesz wesprzeć jego rozwój, stawiając mi kawę!
+
+[![Na kofeinę](https://img.buymeacoffee.com/button-api/?text=Na%20kofein%C4%99&slug=janfedorowicz&button_colour=46bfc8&font_colour=000000&font_family=Comic&outline_colour=000000&coffee_colour=FFDD00)](https://www.buymeacoffee.com/janfedorowicz)
