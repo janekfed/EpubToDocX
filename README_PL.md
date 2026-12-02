@@ -71,7 +71,7 @@ Jeśli konwersja się nie powiedzie, podaj wersję Windows, wersję EpubToDocX
 i treść błędu w [zgłoszeniu na GitHubie](https://github.com/janekfed/EpubToDocX/issues).
 
 
-## Wsparcie
+## ☕ Wsparcie
 
 Jeśli EpubToDocX jest dla Ciebie przydatny, możesz wesprzeć jego rozwój, stawiając mi kawę!
 
