@@ -4,34 +4,37 @@
 
 EpubToDocX is a lightweight Windows desktop application that converts EPUB ebooks into editable Microsoft Word DOCX documents using Pandoc.
 
-Originally designed to make ebook conversion simple and accessible, the application combines automatic tool preparation, batch processing, drag-and-drop support, a dedicated dark graphical interface, and automatic output organization.
+The application was designed to make ebook conversion simple, convenient, and accessible. It combines automatic Pandoc detection and setup, sequential batch processing, drag-and-drop support, a dedicated dark graphical interface, and automatic output organization.
 
-The entire conversion process runs locally on your computer. Original EPUB files remain untouched, existing DOCX documents are protected against overwriting, and diagnostic logs are maintained separately from converted files.
+All document conversions are performed locally on the user's computer. Original EPUB files remain untouched, existing DOCX documents are protected against overwriting, and diagnostic logs are maintained separately from converted documents.
 
 ## Quick Start
 
-1. Download `EpubToDocX_v1.4_EN.zip` from the [Releases](../../releases) section and extract the entire archive to a folder of your choice.
-2. Run `Create shortcut with icon.cmd` from the main application folder. The application creates an `EpubToDocX` shortcut with its dedicated icon in the application folder and on your Desktop. The setup script removes itself after successful execution.
-3. Drag one or more EPUB files onto the `EpubToDocX` shortcut. Alternatively, launch the shortcut without selecting files to open the Windows file picker.
-4. Select multiple EPUB files if needed. The application processes them sequentially.
-5. After successful conversion, the output folder opens automatically and the application closes.
+1. Download `EpubToDocX_v1.4_EN.zip` from the [Releases](../../releases) section and extract the complete application folder.
+2. Run `Create shortcut with icon.cmd` from the main application folder. The application creates an `EpubToDocX` shortcut with its dedicated icon in the application folder and on your Desktop.
+3. Drag one or more EPUB files onto the `EpubToDocX` shortcut. Alternatively, launch the shortcut without selecting files to open the standard Windows file picker.
+4. Select multiple EPUB documents if needed. The application processes them sequentially.
+5. Follow the progress in the graphical interface. After successful conversion, the output folder opens automatically and the application closes.
 
 ## Desktop Window
 
-EpubToDocX uses a dedicated Windows Forms graphical interface with a dark appearance consistent with the application's visual design.
+![EpubToDocX – English desktop interface](docs/screenshots/main-en.png)
+
+EpubToDocX uses a dedicated Windows Forms graphical interface with a dark appearance consistent with the visual style of the AudDownloader application.
 
 The main window provides:
 
-- Application name and description.
-- Current operation status.
-- Progress bar indicating batch conversion progress.
-- Live activity log with detailed operational messages.
-- Automatic scrolling to the latest messages.
-- Error information and diagnostic details.
+- **Application header** – displays the EpubToDocX name and version.
+- **Subtitle** – identifies the EPUB-to-Word conversion function.
+- **Status label** – displays the current operation or the file being processed.
+- **Progress bar** – visualizes preparation and batch conversion progress.
+- **Activity log** – presents detailed operational messages, Pandoc checks, file processing results, and error information.
 
-The application displays the name and position of the file currently being processed. The progress bar advances as individual documents are completed.
+The interface uses a dark graphite background, light typography, a blue progress indicator, and a dedicated details panel.
 
-The window cannot be accidentally closed while conversion is running. Once all conversions finish successfully, the application closes automatically. If an error occurs, the window remains open so that the user can review the reported details.
+The activity log is read-only, supports word wrapping and vertical scrolling, and automatically follows the latest messages.
+
+EPUB files can also be dragged directly onto the application window. Pressing `Esc` closes the application when no conversion is running. While processing, the window cannot be closed accidentally.
 
 ## EPUB and DOCX Files
 
@@ -41,18 +44,16 @@ The application accepts standard `.epub` documents.
 
 Files can be supplied in two ways:
 
-- **Drag and drop:** Drop one or multiple EPUB files directly onto the application shortcut.
-- **File picker:** Launch EpubToDocX without input files to open the standard Windows file selection dialog. Multiple files can be selected in one operation.
+- **Drag and drop:** Drop one or more EPUB files directly onto the application shortcut or its open window.
+- **File picker:** Launch EpubToDocX without input files to open the standard Windows file selection dialog. Multiple documents can be selected in one operation.
 
-The application also accepts files dropped directly onto its graphical window.
-
-All selected documents are processed one after another, in the order received.
+All selected documents are processed sequentially, one after another.
 
 ### Output Filenames
 
 The original filename is retained whenever possible. Only the extension changes from `.epub` to `.docx`.
 
-For example:
+Example:
 
 ```text
 Example Book.epub
@@ -74,9 +75,9 @@ Original EPUB files are never modified or deleted.
 
 EpubToDocX uses [Pandoc](https://pandoc.org/) as its document conversion engine.
 
-Pandoc converts the EPUB input format directly into DOCX using its EPUB reader and Word document writer.
+Pandoc converts EPUB input directly into DOCX using its EPUB reader and Microsoft Word document writer.
 
-The conversion is performed through the following operation:
+The conversion is performed using the following operation:
 
 ```powershell
 pandoc --from=epub --to=docx --output="output.docx" "input.epub"
@@ -103,11 +104,11 @@ When a download is required, the application:
 - Locates `pandoc.exe` and prepares the portable application copy.
 - Removes the temporary extraction directory after successful preparation.
 
-The downloaded installer archive is retained for future use. The extracted Pandoc executable is reused during subsequent conversions, so repeated downloads are unnecessary unless the local copy is missing.
+The downloaded installer archive is retained for future use. The extracted Pandoc executable is reused during subsequent conversions, avoiding unnecessary downloads.
 
 ## Output Directory and File Organization
 
-EpubToDocX automatically detects the actual Windows Downloads directory instead of relying on a fixed user profile path.
+EpubToDocX automatically detects the actual Windows Downloads directory instead of relying exclusively on a fixed user profile path.
 
 The application uses the Windows Known Folder mechanism, with additional fallback methods when necessary.
 
@@ -118,13 +119,13 @@ Downloads/
 └── EpubToDocX/
 ```
 
-The application also maintains a separate support directory:
+The application maintains a separate support directory:
 
 ```text
 Downloads/
 └── EpubToDocX/
     │
-    ├── Example Book.docx
+    ├── Converted Book.docx
     ├── Another Book.docx
     │
     └── _Support/
@@ -156,13 +157,13 @@ For each file, the application:
 7. Verifies that the resulting document exists and is not empty.
 8. Moves the verified document to its final destination.
 
-If a file cannot be converted, the application reports the error and continues processing the remaining selected files.
+If an individual document cannot be converted, the application reports the error and continues processing the remaining selected files.
 
 At the end of the operation, a summary displays the number of successfully converted documents and the number of files with errors.
 
 ### Successful Completion
 
-When every selected file has been converted successfully:
+When all selected files have been converted successfully:
 
 - The application confirms successful completion.
 - The output folder opens automatically.
@@ -178,7 +179,7 @@ If one or more conversions fail:
 - The output folder is not opened automatically.
 - Temporary output files from failed conversions are removed.
 
-This allows the user to review the problem without losing the diagnostic information displayed by the application.
+This allows the user to review the reported problem without losing diagnostic information.
 
 ## Diagnostic Logs
 
@@ -190,7 +191,7 @@ Logs are stored in:
 Downloads/EpubToDocX/_Support/Logs/
 ```
 
-They contain the PowerShell session transcript, including the operational messages generated during the conversion process, Pandoc preparation, successful operations, and reported errors.
+They contain the PowerShell session transcript, including operational messages generated during the preparation process, Pandoc detection and setup, individual conversions, successful operations, and reported errors.
 
 If the diagnostic log cannot be initialized, the application reports the issue and continues with conversion.
 
@@ -203,11 +204,12 @@ EpubToDocX does not require:
 - Microsoft Word.
 - An online conversion service.
 - A separate manual Pandoc installation.
+- Python.
 
 **System requirements:**
 
 - Windows 10 or Windows 11.
-- 64-bit Windows for automatic Pandoc preparation.
+- 64-bit Windows (x64 or ARM64) for automatic Pandoc setup.
 - Windows PowerShell 5.1.
 - Internet access when Pandoc needs to be downloaded.
 
