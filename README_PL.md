@@ -1,78 +1,180 @@
 # EpubToDocX
 
-[English version](README.md) · [Wersja polska](README_PL.md)
+**[English version](README.md) | Polska wersja**
 
-**Od EPUB do edytowalnego dokumentu Word.**
+EpubToDocX to niewielka aplikacja desktopowa dla systemu Windows, służąca do konwertowania książek elektronicznych EPUB na edytowalne dokumenty Microsoft Word w formacie DOCX.
 
-EpubToDocX to lekkie narzędzie dla systemu Windows, które konwertuje
-książki EPUB do plików DOCX. Możesz wybrać jedną książkę lub przekonwertować
-kilka w jednej sesji. Gotowe dokumenty możesz edytować w Wordzie lub
-innym edytorze obsługującym DOCX.
+Program powstał z myślą o maksymalnie prostym i wygodnym przetwarzaniu ebooków. Obsługuje konwersję wielu plików, przeciąganie i upuszczanie, automatyczne przygotowanie Pandoc oraz dedykowany interfejs graficzny.
 
-[Pobierz EpubToDocX](https://github.com/janekfed/EpubToDocX/releases/latest)
+Wszystkie pliki są przetwarzane lokalnie. Oryginalne dokumenty EPUB pozostają nienaruszone, istniejące pliki DOCX nie są nadpisywane, a gotowe dokumenty i pliki pomocnicze są automatycznie porządkowane w odpowiednich folderach.
 
 ## Szybki start
 
-1. Pobierz archiwum ZIP dla Windows z sekcji **Assets** i rozpakuj je w całości.
-2. Otwórz rozpakowany folder `EpubConverter`.
-3. Uruchom `EpubToDocX-PL.exe`, aby korzystać z wersji polskiej, lub
-   `EpubToDocX-EN.exe`, aby korzystać z wersji angielskiej. Folder
-   `EpubToDocX_Data` zostaw obok plików EXE.
-4. Wybierz jeden lub kilka plików EPUB. Możesz też przeciągnąć je
-   bezpośrednio na wybrany plik EXE.
+1. Pobierz `EpubToDocX_v1.4_PL.zip` z sekcji [Releases](../../releases) i rozpakuj całe archiwum w wybranym miejscu.
+2. Uruchom `Utwórz skrót z ikoną.cmd`. Program utworzy skrót `EpubToDocX` w folderze aplikacji oraz na Pulpicie.
+3. Przeciągnij jeden lub kilka plików EPUB na skrót albo uruchom program i wybierz dokumenty w oknie dialogowym.
+4. Aplikacja otworzy ciemne okno graficzne i rozpocznie konwersję wybranych plików, kolejno jeden po drugim.
+5. Po pomyślnym przekonwertowaniu wszystkich dokumentów automatycznie otworzy się folder wynikowy, a aplikacja zostanie zamknięta.
 
-Gotowe dokumenty znajdziesz w `Pobrane\EpubToDocX`. Jeśli folder Pobrane
-został przeniesiony lub przekierowany, program użyje jego aktualnej lokalizacji.
+## Okno aplikacji
 
-## Najważniejsze funkcje
+EpubToDocX korzysta z dedykowanego interfejsu graficznego Windows Forms w ciemnej stylistyce, zapewniającego czytelne informacje podczas konwersji.
 
-- Konwersja wielu plików EPUB po kolei.
-- Wybór plików w oknie lub przeciąganie ich na plik EXE.
-- Automatyczne wykrywanie folderu Pobrane w systemie Windows.
-- Ochrona istniejących plików DOCX przez dodanie numeru, gdy nazwa jest już zajęta.
-- Informacje o postępie konwersji i podsumowanie ewentualnych błędów.
-- Polska i angielska wersja programu.
+Okno zawiera:
 
-## Jak działa program
+- Nazwę i opis aplikacji.
+- Informację o aktualnie wykonywanej operacji.
+- Pasek postępu konwersji.
+- Dziennik operacji z komunikatami i szczegółami diagnostycznymi.
+- Automatyczne przewijanie do najnowszych komunikatów.
+- Informacje o błędach, jeśli konwersja się nie powiedzie.
 
-EpubToDocX korzysta z Pandoc i najpierw szuka go na komputerze. Jeśli go
-nie znajdzie, pobiera przenośną wersję z oficjalnego repozytorium Pandoc
-i zapisuje ją w `Pobrane\EpubToDocX\_Support` na potrzeby kolejnych uruchomień.
+Interfejs pokazuje aktualnie przetwarzany plik i aktualizuje pasek postępu po zakończeniu konwersji kolejnych dokumentów.
 
-Jeśli wszystkie pliki zostaną poprawnie przekonwertowane, EpubToDocX
-otwiera folder wynikowy i zamyka się. Gdy konwersja któregoś pliku się
-nie powiedzie, program przetwarza pozostałe pliki. Na końcu pokazuje
-szczegóły błędów i czeka na naciśnięcie klawisza Enter przed zamknięciem.
+Podczas pracy aplikacja zabezpiecza okno przed przypadkowym zamknięciem. Po pomyślnym zakończeniu konwersji zamyka się automatycznie. Jeśli wystąpi błąd, okno pozostaje otwarte, umożliwiając sprawdzenie szczegółów.
 
-## Prywatność i jakość konwersji
+## Sposób działania
 
-Konwersja odbywa się na Twoim komputerze. Program korzysta z internetu,
-jeśli musi pobrać Pandoc. Twoje pliki EPUB pozostają na komputerze.
+### Wybór plików wejściowych
 
-Wynikowy DOCX jest przeznaczony do edycji. Złożony układ książki EPUB może
-wymagać ręcznych poprawek po konwersji.
+Program obsługuje dwa sposoby przekazywania dokumentów:
 
-## Wymagania
+- **Przeciągnij i upuść:** Przeciągnij jeden lub kilka plików EPUB bezpośrednio na skrót EpubToDocX.
+- **Okno wyboru plików:** Uruchom aplikację bez przekazywania plików, aby otworzyć standardowe okno wyboru dokumentów Windows. Można w nim zaznaczyć wiele plików jednocześnie.
 
-- Windows 10 lub Windows 11, 64-bit.
+Wybrane dokumenty są przetwarzane kolejno, jeden po drugim.
+
+### Konwersja EPUB do DOCX
+
+EpubToDocX wykorzystuje **Pandoc** jako silnik konwersji dokumentów.
+
+Dla każdego wybranego pliku program:
+
+1. Sprawdza, czy plik wejściowy istnieje i ma rozszerzenie EPUB.
+2. Ustala unikalną nazwę dokumentu wynikowego.
+3. Konwertuje dokument EPUB do formatu DOCX za pomocą Pandoc.
+4. Sprawdza kod zakończenia procesu konwersji.
+5. Weryfikuje, czy dokument wynikowy istnieje i nie jest pusty.
+6. Przenosi zweryfikowany dokument tymczasowy do docelowej lokalizacji.
+
+Gotowy dokument DOCX zachowuje oryginalną nazwę pliku EPUB, o ile nie istnieje już dokument o takiej nazwie.
+
+### Zabezpieczenie plików wynikowych
+
+Istniejące dokumenty DOCX nigdy nie są nadpisywane.
+
+Jeśli w folderze wynikowym znajduje się już plik o takiej samej nazwie, program automatycznie nadaje nowemu dokumentowi unikalną nazwę, dodając kolejny numer.
+
+Przykład:
+
+```text
+Przykładowa książka.epub
+    ↓
+Przykładowa książka.docx
+Przykładowa książka (2).docx
+Przykładowa książka (3).docx
+```
+
+Oryginalne pliki EPUB pozostają bez zmian.
+
+## Automatyczna konfiguracja Pandoc
+
+Pandoc jest silnikiem konwersji odpowiedzialnym za przekształcanie plików EPUB w dokumenty DOCX.
+
+Przed rozpoczęciem pracy EpubToDocX automatycznie sprawdza dostępność Pandoc.
+
+Proces wykrywania i przygotowania narzędzia przebiega w następującej kolejności:
+
+1. Program sprawdza, czy przenośna wersja Pandoc znajduje się w folderze pomocniczym aplikacji.
+2. Jeśli jej nie ma, sprawdza, czy Pandoc jest już zainstalowany w systemie i dostępny poprzez zmienną środowiskową Windows PATH.
+3. Jeśli żadna wersja nie jest dostępna, pobiera najnowsze oficjalne wydanie Pandoc z repozytorium GitHub.
+4. Pobiera oficjalne archiwum dla systemu Windows.
+5. Weryfikuje sumę kontrolną SHA-256, jeśli wydanie udostępnia taką wartość.
+6. Rozpakowuje Pandoc do folderu pomocniczego aplikacji.
+7. Wykorzystuje przygotowany plik wykonywalny do konwersji.
+
+Nie jest wymagana osobna instalacja Pandoc ani ręczna konfiguracja.
+
+Pobrane archiwum pozostaje w folderze Installers, natomiast rozpakowane narzędzie jest przechowywane oddzielnie i może być wykorzystywane przy kolejnych uruchomieniach.
+
+Automatyczne przygotowanie Pandoc obsługuje systemy Windows x64 i ARM64.
+
+## Folder wynikowy i organizacja plików
+
+Wszystkie przekonwertowane dokumenty są automatycznie zapisywane w dedykowanym folderze `EpubToDocX`, znajdującym się w systemowym folderze Pobrane.
+
+Program samodzielnie wykrywa rzeczywistą lokalizację folderu Pobrane w Windows, zamiast zakładać jego standardową ścieżkę.
+
+Struktura katalogów wygląda następująco:
+
+```text
+Pobrane/
+└── EpubToDocX/
+    │
+    ├── Przykładowa książka.docx
+    ├── Kolejna książka.docx
+    │
+    └── _Support/
+        │
+        ├── Pandoc/
+        │   └── Pliki przenośnej wersji Pandoc
+        │
+        ├── Installers/
+        │   └── Pobrane archiwa Pandoc
+        │
+        └── Logs/
+            └── Logi poszczególnych sesji konwersji
+```
+
+Folder `_Support` oddziela pliki pomocnicze aplikacji od gotowych dokumentów.
+
+### Logi diagnostyczne
+
+Każda sesja konwersji generuje osobny plik diagnostyczny.
+
+Logi zawierają informacje o przebiegu operacji, wybranych plikach, dostępności i przygotowaniu Pandoc, poprawnie wykonanych działaniach oraz ewentualnych błędach.
+
+Wszystkie logi są zapisywane w `_Support/Logs` i mogą być wykorzystane do diagnozowania problemów.
+
+## Obsługa błędów i zabezpieczenia
+
+EpubToDocX wykorzystuje kilka mechanizmów walidacji i obsługi błędów.
+
+- Brakujące lub nieprawidłowe pliki wejściowe są zgłaszane.
+- Pliki z nieobsługiwanym rozszerzeniem są odrzucane.
+- Błędy pobierania Pandoc i rozpakowywania archiwum są raportowane.
+- Niepowodzenie weryfikacji SHA-256 uniemożliwia wykorzystanie nieweryfikowanego archiwum.
+- Brak dokumentu wynikowego lub pusty dokument są traktowane jako błędy konwersji.
+- Istniejące dokumenty DOCX są zabezpieczone przed przypadkowym nadpisaniem.
+- Pliki tymczasowe są usuwane, jeśli konwersja się nie powiedzie.
+
+Błąd dotyczący pojedynczego dokumentu nie przerywa próby konwersji pozostałych wybranych plików.
+
+Po zakończeniu pracy aplikacja wyświetla podsumowanie zawierające liczbę poprawnie przekonwertowanych dokumentów oraz liczbę plików, przy których wystąpiły błędy.
+
+Jeśli choć jedna konwersja zakończy się niepowodzeniem, folder wynikowy nie zostanie automatycznie otwarty, a okno aplikacji pozostanie dostępne w celu sprawdzenia szczegółów.
+
+## Konfiguracja, historia i wymagania
+
+EpubToDocX nie wymaga klucza API, rejestracji konta ani korzystania z zewnętrznych usług konwersji.
+
+**Wymagania:**
+
+- Windows 10 lub Windows 11.
 - Windows PowerShell 5.1.
-- Dostęp do internetu, jeśli trzeba pobrać Pandoc.
+- Windows x64 lub ARM64 w przypadku automatycznego przygotowania Pandoc.
+- Dostęp do Internetu, jeśli Pandoc wymaga pobrania.
 
-## Oprogramowanie zewnętrzne
+Instalacja Microsoft Word nie jest wymagana.
 
-- [Pandoc](https://github.com/jgm/pandoc) odpowiada za konwersję dokumentów.
-- ExeFoundry służy do tworzenia polskiego i angielskiego pliku EXE.
-  Jego licencja oraz informacje o oprogramowaniu zewnętrznym znajdują się
-  w folderze `EpubToDocX_Data`.
+Sama konwersja odbywa się lokalnie za pomocą Pandoc. Pliki EPUB nie są przesyłane do internetowych usług konwersji.
+
+## Uwagi dotyczące konwersji
+
+EPUB i DOCX to różne formaty dokumentów. Pandoc automatycznie przekształca zawartość, jednak bardziej złożone układy książek mogą wymagać dodatkowych korekt formatowania w Wordzie.
+
+EpubToDocX koncentruje się na niezawodnej konwersji wielu plików, prostej obsłudze, bezpiecznym zarządzaniu dokumentami i utrzymaniu porządku w folderze wynikowym.
 
 ## Zgłaszanie problemów
 
-Jeśli konwersja się nie powiedzie, podaj wersję Windows, wersję EpubToDocX
-i treść błędu w [zgłoszeniu na GitHubie](https://github.com/janekfed/EpubToDocX/issues).
-
-
-## ☕ Wsparcie
-
-Jeśli EpubToDocX jest dla Ciebie przydatny, możesz wesprzeć jego rozwój, stawiając mi kawę!
-
-[![Na kofeinę](https://img.buymeacoffee.com/button-api/?text=Na%20kofein%C4%99&slug=janfedorowicz&button_colour=46bfc8&font_colour=000000&font_family=Comic&outline_colour=000000&coffee_colour=FFDD00)](https://www.buymeacoffee.com/janfedorowicz)
+Jeśli napotkasz problem lub masz propozycję ulepszenia programu, zgłoś ją w sekcji [Issues](../../issues) repozytorium.
