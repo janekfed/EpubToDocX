@@ -1,75 +1,180 @@
 # EpubToDocX
 
-[English version](README.md) · [Wersja polska](README_PL.md)
+**English version | [Polska wersja](README_PL.md)**
 
-**From EPUB to editable Word documents.**
+EpubToDocX is a lightweight Windows desktop application for converting EPUB ebooks into editable Microsoft Word DOCX documents.
 
-EpubToDocX is a lightweight Windows utility that converts EPUB books to
-DOCX files. Select one book or convert several in a single batch. You can
-edit the resulting documents in Word or another DOCX editor.
+The application was designed to make ebook conversion simple and convenient, with support for multiple files, drag-and-drop operation, automatic Pandoc setup, and a dedicated graphical interface.
 
-[Download EpubToDocX](https://github.com/janekfed/EpubToDocX/releases/latest)
+It processes files locally, preserves the original EPUB documents, prevents accidental overwriting of existing DOCX files, and automatically organizes converted documents and application support files.
 
 ## Quick Start
 
-1. Download the Windows ZIP from **Assets** and extract the entire archive.
-2. Open the extracted `EpubConverter` folder.
-3. Run `EpubToDocX-EN.exe` for English or `EpubToDocX-PL.exe` for Polish.
-   Keep the `EpubToDocX_Data` folder beside the executables.
-4. Select one or more EPUB files. You can also drag them directly onto
-   either EXE.
+1. Download `EpubToDocX_v1.4_EN.zip` from the [Releases](../../releases) section and extract the entire archive to a folder of your choice.
+2. Run `Create shortcut with icon.cmd`. The application creates an `EpubToDocX` shortcut in the application folder and on your Desktop.
+3. Drag one or more EPUB files onto the shortcut, or launch the application and select files using the file picker.
+4. The application opens its dark graphical interface and starts converting the selected files sequentially.
+5. Once all files have been converted successfully, the output folder opens automatically and the application closes.
 
-Find the converted documents in `Downloads\EpubToDocX`. If you moved or
-redirected your Windows Downloads folder, the application uses that location.
+## Desktop Application
 
-## Key Features
+EpubToDocX uses a dedicated dark Windows Forms interface designed for clear feedback during conversion.
 
-- Convert multiple EPUB files in sequence.
-- Choose files in a dialog or drag them onto the executable.
-- Find the Windows Downloads folder automatically.
-- Preserve existing DOCX files by adding a number when a filename is already in use.
-- See conversion progress and a summary of any failures.
-- Use the application in English or Polish.
+The window provides:
 
-## How It Works
+- Application name and description.
+- Current operation status.
+- Progress bar showing batch conversion progress.
+- Live activity log with conversion messages and diagnostic details.
+- Automatic scrolling to the latest messages.
+- Error information when a conversion fails.
 
-EpubToDocX uses Pandoc for conversion and looks for a local copy first.
-If Pandoc is unavailable, the application downloads a portable copy from
-the official Pandoc project and stores it in
-`Downloads\EpubToDocX\_Support` for future runs.
+The interface displays the current file being processed and updates the progress bar as individual documents are completed.
 
-When every file converts successfully, EpubToDocX opens the output folder
-and closes. If a file fails, the application continues with the remaining
-files. At the end, it shows the error details and waits for you to press
-Enter before closing.
+The application prevents accidental window closure while conversion is running. After successful completion, it closes automatically. If an error occurs, the window remains open so that the user can inspect the reported details.
 
-## Privacy and Conversion Quality
+## Conversion Workflow
 
-Conversion runs on your computer. The application uses internet access
-to obtain Pandoc when needed. Your EPUB files stay on your computer.
+### Input Selection
 
-The DOCX output is intended for editing. Complex EPUB layouts may need
-manual adjustments after conversion.
+The application supports two ways of selecting files:
 
-## Requirements
+- **Drag and drop:** Drop one or multiple EPUB files directly onto the EpubToDocX shortcut.
+- **File picker:** Launch the application without input files to open the standard Windows file selection dialog. Multiple files can be selected in one operation.
 
-- Windows 10 or Windows 11, 64-bit.
+Selected files are processed sequentially, one after another.
+
+### EPUB to DOCX Conversion
+
+EpubToDocX uses **Pandoc** as its conversion engine.
+
+For each selected file, the application:
+
+1. Checks whether the input file exists and has the EPUB extension.
+2. Determines a unique output filename.
+3. Converts the EPUB document into DOCX format using Pandoc.
+4. Checks the conversion exit code.
+5. Verifies that the output document exists and is not empty.
+6. Moves the verified temporary document to its final destination.
+
+The resulting DOCX document uses the original EPUB filename whenever possible.
+
+### Output File Protection
+
+Existing documents are never overwritten.
+
+If a DOCX file with the same name already exists, the application automatically generates a unique filename by adding a numerical suffix.
+
+For example:
+
+```text
+Example Book.epub
+    ↓
+Example Book.docx
+Example Book (2).docx
+Example Book (3).docx
+```
+
+Original EPUB files remain unchanged.
+
+## Automatic Pandoc Setup
+
+Pandoc is the conversion engine responsible for transforming EPUB files into DOCX documents.
+
+EpubToDocX automatically checks whether Pandoc is available before starting conversion.
+
+The detection and setup process follows this order:
+
+1. Checks for a portable Pandoc version inside the application's support directory.
+2. Checks whether Pandoc is already installed and available through the Windows PATH environment variable.
+3. If neither version is available, retrieves the latest official Windows release from the Pandoc GitHub repository.
+4. Downloads the official Windows archive.
+5. Verifies the SHA-256 checksum when a checksum is provided by the release.
+6. Extracts Pandoc into the application's support directory.
+7. Uses the extracted executable for conversion.
+
+No separate Pandoc installation or manual configuration is required.
+
+The downloaded archive is retained in the Installers directory, while the extracted executable is stored separately for future use.
+
+Automatic Pandoc setup supports Windows x64 and ARM64 systems.
+
+## Output and Folder Structure
+
+All converted documents are automatically saved in a dedicated `EpubToDocX` folder inside the user's system Downloads directory.
+
+The application detects the actual Windows Downloads location rather than assuming a fixed folder path.
+
+The resulting structure is:
+
+```text
+Downloads/
+└── EpubToDocX/
+    │
+    ├── Converted Book.docx
+    ├── Another Book.docx
+    │
+    └── _Support/
+        │
+        ├── Pandoc/
+        │   └── Portable Pandoc files
+        │
+        ├── Installers/
+        │   └── Downloaded Pandoc archives
+        │
+        └── Logs/
+            └── Conversion session logs
+```
+
+The `_Support` directory keeps application-related files separate from the converted documents.
+
+### Diagnostic Logging
+
+Each conversion session generates its own diagnostic log.
+
+Logs include the conversion process, selected files, Pandoc availability and setup, successful operations, and reported errors.
+
+The log files are stored in `_Support/Logs` and can be used for troubleshooting.
+
+## Error Handling and Recovery
+
+EpubToDocX includes several validation and error-handling mechanisms.
+
+- Missing or invalid input files are reported.
+- Files with unsupported extensions are rejected.
+- Pandoc download and archive extraction errors are reported.
+- SHA-256 verification failures prevent an unverified archive from being used.
+- Missing or empty output documents are treated as conversion failures.
+- Existing DOCX files are protected against accidental overwriting.
+- Temporary output files are removed when a conversion fails.
+
+A failure affecting one file does not prevent the application from attempting to convert the remaining selected files.
+
+At the end of the operation, the application displays a summary containing the number of successfully converted files and the number of files with errors.
+
+If any conversion fails, the output folder is not opened automatically and the application window remains available for reviewing the error details.
+
+## Configuration, History and Requirements
+
+EpubToDocX does not require an API key, account registration, or external conversion service.
+
+**Requirements:**
+
+- Windows 10 or Windows 11.
 - Windows PowerShell 5.1.
-- Internet access if Pandoc needs to be downloaded.
+- Windows x64 or ARM64 for automatic Pandoc setup.
+- Internet access when Pandoc needs to be downloaded.
 
-## Third-Party Software
+Microsoft Word does not need to be installed.
 
-- [Pandoc](https://github.com/jgm/pandoc) handles document conversion.
-- ExeFoundry packages the English and Polish launchers. Its license and
-  the third-party notices are included in `EpubToDocX_Data`.
+The conversion itself is performed locally using Pandoc. EPUB files are not uploaded to online conversion services.
+
+## Conversion Notes
+
+EPUB and DOCX are different document formats. Although Pandoc handles the conversion automatically, complex ebook layouts may require additional formatting adjustments in Word.
+
+EpubToDocX focuses on reliable batch conversion, simple operation, safe file handling, and keeping the output directory organized.
 
 ## Feedback
 
-If conversion fails, include your Windows version, EpubToDocX version,
-and the error text when [opening an issue](https://github.com/janekfed/EpubToDocX/issues).
-
-## ☕ Support
-
-If you find this tool useful, consider buying me a coffee!
-
-[![Send caffeine](https://img.buymeacoffee.com/button-api/?text=Send%20caffeine&slug=janfedorowicz&button_colour=46bfc8&font_colour=000000&font_family=Comic&outline_colour=000000&coffee_colour=FFDD00)](https://www.buymeacoffee.com/janfedorowicz)
+If you encounter an issue or have a suggestion for improvement, please report it through the repository's [Issues](../../issues) section.
