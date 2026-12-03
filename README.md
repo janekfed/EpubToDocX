@@ -230,3 +230,9 @@ Pandoc is downloaded directly from its official GitHub release repository only w
 For bug reports, questions, or suggestions, please use the repository's [Issues](../../issues) section.
 
 Your feedback helps improve EpubToDocX and its future releases.
+
+## ☕ Support
+
+If you find this tool useful, consider buying me a coffee!
+
+[![Send caffeine](https://img.buymeacoffee.com/button-api/?text=Send%20caffeine&slug=janfedorowicz&button_colour=46bfc8&font_colour=000000&font_family=Comic&outline_colour=000000&coffee_colour=FFDD00)](https://www.buymeacoffee.com/janfedorowicz)
